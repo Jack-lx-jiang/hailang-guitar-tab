@@ -1,0 +1,26 @@
+{
+  "name": "海浪 · deca joins 原版双吉他总谱",
+  "short_name": "海浪吉他谱",
+  "description": "《海浪》- deca joins 原版双吉他交互式总谱（五线谱+六线谱、变速播放、分轨调音、离线练琴）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#18181b",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
