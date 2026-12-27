@@ -2,8 +2,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>《海浪》— deca joins | Guitar Pro 风格双轨总谱</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#18181b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="海浪吉他谱">
+<meta name="description" content="《海浪》- deca joins 原版双吉他总谱（Guitar Pro 风格五线谱+六线谱、分轨调音、变速循环练琴）">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>《海浪》— deca joins | 吉他双轨总谱</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -15,60 +23,61 @@
     --lead: #dc2626;
     --toolbar: #18181b;
     --toolbar-fg: #f4f4f5;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bot: env(safe-area-inset-bottom, 0px);
   }
-  * { box-sizing: border-box; }
-  body {
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
     margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
     background: var(--bg);
     color: var(--ink);
+    overscroll-behavior-y: none;
   }
+
+  /* ==================== DESKTOP TOOLBAR (>= 860px) ==================== */
   .toolbar {
     position: sticky;
     top: 0;
     z-index: 100;
     background: var(--toolbar);
     color: var(--toolbar-fg);
-    padding: 10px 20px;
+    padding: calc(10px + var(--safe-top)) 18px 10px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.22);
   }
   .toolbar-group {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding-right: 12px;
+    gap: 7px;
+    padding-right: 10px;
     border-right: 1px solid #3f3f46;
   }
-  .toolbar-group:last-child { border-right: none; }
-  button {
+  .toolbar-group:last-child { border-right: none; padding-right: 0; }
+  button, a.tb-btn {
     background: #27272a;
     color: #f4f4f5;
     border: 1px solid #3f3f46;
-    border-radius: 6px;
-    padding: 6px 12px;
+    border-radius: 7px;
+    padding: 6px 11px;
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
     transition: all .15s;
   }
   button:hover, a.tb-btn:hover { background: #3f3f46; }
-  a.tb-btn {
-    display: inline-flex;
-    align-items: center;
-    background: #27272a;
-    color: #f4f4f5;
-    border: 1px solid #3f3f46;
-    border-radius: 6px;
-    padding: 6px 10px;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all .15s;
-  }
   button.primary { background: #2563eb; border-color: #3b82f6; }
   button.primary:hover { background: #1d4ed8; }
   button.active { background: #059669; border-color: #10b981; }
@@ -77,7 +86,7 @@
     background: #27272a;
     color: #f4f4f5;
     border: 1px solid #3f3f46;
-    border-radius: 6px;
+    border-radius: 7px;
     padding: 5px 8px;
     font-size: 13px;
   }
@@ -87,99 +96,132 @@
     gap: 5px;
     background: #27272a;
     border: 1px solid #3f3f46;
-    border-radius: 6px;
+    border-radius: 7px;
     padding: 3px 8px 3px 4px;
   }
-  .vol-box button {
-    border: none;
-    background: transparent;
-    padding: 3px 6px;
-  }
+  .vol-box button { border: none; background: transparent; padding: 3px 6px; }
   .vol-box button:hover { background: #3f3f46; }
   .vol-box input[type="range"] {
-    width: 68px;
-    padding: 0;
-    border: none;
-    background: transparent;
-    accent-color: #3b82f6;
+    width: 64px; padding: 0; border: none; background: transparent; accent-color: #3b82f6;
   }
   .vol-box.lead input[type="range"] { accent-color: #ef4444; }
   .vol-pct {
-    font-size: 11.5px;
-    color: #a1a1aa;
-    font-variant-numeric: tabular-nums;
-    min-width: 32px;
-    text-align: right;
+    font-size: 11.5px; color: #a1a1aa; font-variant-numeric: tabular-nums;
+    min-width: 32px; text-align: right;
   }
   .status-pill {
     font-variant-numeric: tabular-nums;
-    font-size: 13px;
+    font-size: 12.5px;
     color: #a1a1aa;
-    min-width: 112px;
+    min-width: 96px;
   }
+
+  /* ==================== MOBILE TOP HEADER (< 860px) ==================== */
+  .mobile-header {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    max-width: 100vw;
+    background: rgba(24, 24, 27, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #f4f4f5;
+    padding: calc(8px + var(--safe-top)) 10px 8px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .mh-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex-shrink: 1; }
+  .mh-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+  .mh-bar {
+    font-size: 11px; color: #94a3b8; background: #27272a;
+    padding: 2px 6px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .mh-seg {
+    display: inline-flex; background: #27272a; border-radius: 8px; padding: 2px; border: 1px solid #3f3f46; flex-shrink: 0;
+  }
+  .mh-seg button {
+    border: none; background: transparent; padding: 4px 7px; font-size: 11.5px; border-radius: 6px; color: #a1a1aa;
+  }
+  .mh-seg button.sel { background: #3b82f6; color: #ffffff; font-weight: 600; }
+
+  /* ==================== SECTIONS BAR ==================== */
   .sections-bar {
     position: sticky;
     top: 53px;
     z-index: 90;
-    background: #ffffff;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
-    padding: 8px 20px;
+    padding: 7px 16px;
     display: flex;
-    flex-wrap: wrap;
     gap: 6px;
     align-items: center;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
+  .sections-bar::-webkit-scrollbar { display: none; }
   .sec-chip {
+    flex: 0 0 auto;
     background: #f1f5f9;
     color: #334155;
     border: 1px solid #cbd5e1;
     border-radius: 999px;
-    padding: 3px 10px;
+    padding: 4px 11px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
   }
   .sec-chip:hover { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; }
+  .sec-chip.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+
+  /* ==================== SHEET CONTAINER ==================== */
   .sheet-wrap {
     max-width: 1320px;
-    margin: 20px auto 60px;
+    margin: 18px auto 60px;
     background: var(--paper);
     border-radius: 10px;
     box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-    padding: 30px 26px 48px;
+    padding: 28px 24px 48px;
   }
   .score-header {
     text-align: center;
-    margin-bottom: 20px;
-    padding-bottom: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
     border-bottom: 2px solid #e2e8f0;
   }
-  .score-header h1 { margin: 0; font-size: 28px; letter-spacing: 1px; }
-  .score-header .artist { font-size: 16px; color: #475569; margin-top: 4px; font-weight: 500; }
+  .score-header h1 { margin: 0; font-size: 26px; letter-spacing: 1px; }
+  .score-header .artist { font-size: 15px; color: #475569; margin-top: 4px; font-weight: 500; }
   .score-header .meta {
-    margin-top: 10px;
-    font-size: 12.5px;
+    margin-top: 9px;
+    font-size: 12px;
     color: #64748b;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 12px;
   }
   .legend {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 14px;
-    font-size: 12px;
+    gap: 10px 14px;
+    font-size: 11.5px;
     color: #475569;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
-    padding: 8px 14px;
-    margin-bottom: 18px;
+    padding: 8px 12px;
+    margin-bottom: 16px;
   }
   .system-row {
-    margin-bottom: 22px;
+    margin-bottom: 18px;
     page-break-inside: avoid;
     break-inside: avoid;
   }
@@ -189,20 +231,128 @@
     display: block;
     user-select: none;
   }
-  .bar-hitbox {
-    fill: transparent;
-    cursor: pointer;
-    transition: fill .12s;
-  }
+  .bar-hitbox { fill: transparent; cursor: pointer; transition: fill .12s; }
   .bar-hitbox:hover { fill: rgba(37, 99, 235, 0.045); }
-  .bar-hitbox.playing { fill: rgba(16, 185, 129, 0.065); }
-  .playhead-line {
-    stroke: #10b981;
-    stroke-width: 2.2;
-    pointer-events: none;
+  .bar-hitbox.playing { fill: rgba(16, 185, 129, 0.075); }
+  .playhead-line { stroke: #10b981; stroke-width: 2.2; pointer-events: none; }
+
+  /* ==================== MOBILE BOTTOM DOCK (< 860px) ==================== */
+  .mobile-dock {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    width: 100%;
+    max-width: 100vw;
+    z-index: 120;
+    background: rgba(24, 24, 27, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid #27272a;
+    padding: 8px 10px calc(10px + var(--safe-bot));
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.22);
   }
+  .mobile-dock button {
+    height: 40px;
+    min-width: 40px;
+    border-radius: 10px;
+    font-size: 14px;
+    padding: 0 10px;
+    flex-shrink: 0;
+  }
+  .mobile-dock .play-big {
+    flex: 1 1 auto;
+    min-width: 96px;
+    max-width: 170px;
+    font-size: 14.5px;
+    font-weight: 700;
+    border-radius: 999px;
+  }
+
+  /* ==================== SLIDE-UP MIXER / SETTINGS SHEET ==================== */
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+  }
+  .drawer-backdrop.open { display: block; }
+  .drawer-sheet {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 210;
+    background: #18181b;
+    color: #f4f4f5;
+    border-radius: 18px 18px 0 0;
+    padding: 12px 18px calc(18px + var(--safe-bot));
+    max-height: 85vh;
+    overflow-y: auto;
+    transform: translateY(105%);
+    transition: transform .24s cubic-bezier(.22, 1, .36, 1);
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.4);
+  }
+  .drawer-sheet.open { transform: translateY(0); }
+  .drawer-handle {
+    width: 40px; height: 4px; background: #52525b; border-radius: 999px; margin: 0 auto 14px;
+  }
+  .drawer-title {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 16px; font-weight: 700; margin-bottom: 14px;
+  }
+  .drawer-row {
+    background: #27272a;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .drawer-row-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13.5px; font-weight: 600; margin-bottom: 8px;
+  }
+  .drawer-row input[type="range"] {
+    width: 100%; height: 28px; background: transparent; border: none; padding: 0;
+  }
+  .drawer-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  .drawer-grid button.sel { background: #2563eb; border-color: #3b82f6; color: #fff; font-weight: 700; }
+  .drawer-actions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;
+  }
+  .drawer-actions button, .drawer-actions a.tb-btn { height: 42px; font-size: 13.5px; }
+  .install-tip {
+    background: #1e293b; border: 1px solid #334155; border-radius: 12px;
+    padding: 12px 14px; margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: #cbd5e1;
+  }
+  .install-tip strong { color: #f8fafc; }
+
+  /* ==================== RESPONSIVE BREAKPOINT ==================== */
+  @media (max-width: 859px) {
+    .toolbar { display: none; }
+    .mobile-header { display: flex; }
+    .mobile-dock { display: flex; }
+    .sections-bar { top: calc(44px + var(--safe-top)); padding: 7px 10px; width: 100%; max-width: 100vw; }
+    .sheet-wrap {
+      width: auto;
+      max-width: 100%;
+      margin: 6px 4px calc(82px + var(--safe-bot));
+      padding: 12px 4px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .score-header h1 { font-size: 21px; }
+    .score-header .artist { font-size: 13.5px; }
+    .score-header .meta { gap: 6px 10px; font-size: 11px; }
+    .legend { font-size: 11px; padding: 6px 8px; gap: 6px 10px; }
+    .system-row { margin-bottom: 12px; }
+  }
+
   @media print {
-    .toolbar, .sections-bar { display: none !important; }
+    .toolbar, .mobile-header, .mobile-dock, .sections-bar, .drawer-backdrop, .drawer-sheet { display: none !important; }
     body { background: #fff; }
     .sheet-wrap { box-shadow: none; margin: 0; padding: 6px; max-width: none; }
     .playhead-line { display: none !important; }
@@ -210,78 +360,157 @@
 </style>
 </head>
 <body>
+
+<!-- ==================== DESKTOP TOOLBAR ==================== -->
 <div class="toolbar">
   <div class="toolbar-group">
     <button id="btnPlay" class="primary">▶ 播放</button>
     <button id="btnStop">⏹ 停止</button>
+    <button id="btnLoop" title="循环播放当前段落">🔁 段落循环</button>
     <span class="status-pill" id="statusText">小节 1 / 135</span>
   </div>
   <div class="toolbar-group">
-    <label style="font-size:12px;color:#d4d4d8;">速度 <strong id="bpmLabel">116</strong> BPM</label>
-    <input id="speedSlider" type="range" min="50" max="125" value="100" style="width:95px;">
-    <span id="speedPct" style="font-size:12px;color:#a1a1aa;min-width:36px;">100%</span>
+    <label style="font-size:12px;color:#d4d4d8;">速度 <strong id="bpmLabel">116</strong></label>
+    <input id="speedSlider" type="range" min="50" max="125" value="100" style="width:88px;">
+    <span id="speedPct" style="font-size:12px;color:#a1a1aa;min-width:34px;">100%</span>
   </div>
   <div class="toolbar-group">
-    <label style="font-size:12px;color:#d4d4d8;">视图</label>
     <select id="viewMode">
-      <option value="both" selected>双轨总谱 (吉他1 + 吉他2)</option>
-      <option value="rhythm">仅吉他 1 (节奏 / 分解)</option>
-      <option value="lead">仅吉他 2 (主音 / Solo)</option>
+      <option value="both" selected>双轨总谱</option>
+      <option value="rhythm">仅吉他 1</option>
+      <option value="lead">仅吉他 2</option>
     </select>
     <select id="barsPerLine">
-      <option value="2">每行 2 小节 (特大字)</option>
-      <option value="3" selected>每行 3 小节 (清晰推荐)</option>
-      <option value="4">每行 4 小节 (紧凑总览)</option>
+      <option value="1">1 小节/行</option>
+      <option value="2">2 小节/行</option>
+      <option value="3" selected>3 小节/行</option>
+      <option value="4">4 小节/行</option>
     </select>
   </div>
   <div class="toolbar-group">
     <div class="vol-box rhythm" title="吉他1 (节奏) 静音与独立音量">
-      <button id="btnMuteR">🔊 吉他1</button>
+      <button id="btnMuteR">🔊 吉1</button>
       <input id="volRSlider" type="range" min="0" max="150" value="100">
       <span id="volRPct" class="vol-pct">100%</span>
     </div>
     <div class="vol-box lead" title="吉他2 (主音) 静音与独立音量">
-      <button id="btnMuteL">🔊 吉他2</button>
+      <button id="btnMuteL">🔊 吉2</button>
       <input id="volLSlider" type="range" min="0" max="150" value="100">
       <span id="volLPct" class="vol-pct">100%</span>
     </div>
-    <button id="btnMetro">🥁 节拍器: 关</button>
+    <button id="btnMetro">🥁 节拍器</button>
   </div>
   <div class="toolbar-group">
-    <button onclick="window.print()">🖨 打印 / PDF</button>
+    <button onclick="window.print()">🖨 PDF</button>
     <a class="tb-btn" href="hailang_deca_joins.gp5" download>⬇ GP5</a>
-    <a class="tb-btn" href="hailang_deca_joins.musicxml" download>⬇ MusicXML</a>
+    <a class="tb-btn" href="hailang_deca_joins.musicxml" download>⬇ XML</a>
   </div>
 </div>
 
-<div class="sections-bar" id="sectionsBar">
-  <span style="font-size:12px;color:#64748b;margin-right:4px;">段落跳转：</span>
+<!-- ==================== MOBILE COMPACT HEADER ==================== -->
+<div class="mobile-header">
+  <div class="mh-left">
+    <span class="mh-title">《海浪》</span>
+    <span class="mh-bar" id="mStatusText">m.1 / 135</span>
+  </div>
+  <div class="mh-seg" id="mTrackSeg">
+    <button data-mode="both" class="sel">双轨</button>
+    <button data-mode="rhythm">吉1</button>
+    <button data-mode="lead">吉2</button>
+  </div>
+  <button id="mBtnOpenDrawer" style="padding:5px 9px;" aria-label="设置与混音">⚙</button>
 </div>
 
+<!-- ==================== SWIPEABLE SECTIONS BAR ==================== -->
+<div class="sections-bar" id="sectionsBar"></div>
+
+<!-- ==================== SCORE PAPER ==================== -->
 <div class="sheet-wrap">
   <div class="score-header">
     <h1>《海浪》</h1>
     <div class="artist">deca joins · 原版双吉他总谱</div>
     <div class="meta">
-      <span><strong>调弦</strong>: Standard (E A D G B e)</span>
-      <span><strong>调性</strong>: D Major (2#)</span>
-      <span><strong>拍号</strong>: 4/4 (三连音律动)</span>
-      <span><strong>速度</strong>: ♩ = 116 BPM</span>
-      <span><strong>总小节</strong>: 135 小节 (双轨精确同步)</span>
+      <span><strong>调弦</strong> Standard (EADGBe)</span>
+      <span><strong>调性</strong> D Major</span>
+      <span><strong>拍号</strong> 4/4 (三连音)</span>
+      <span><strong>原速</strong> 116 BPM</span>
+      <span><strong>共</strong> 135 小节</span>
     </div>
   </div>
   <div class="legend">
-    <span><strong>点击任意小节</strong> 定位播放</span>
-    <span><strong>空格</strong> 播放/暂停</span>
+    <span><strong>点小节</strong> 跳转</span>
     <span><strong>H</strong> 击弦</span>
     <span><strong>/ \</strong> 滑音</span>
     <span><strong>↑ full / 1/2</strong> 推弦</span>
-    <span><strong>x</strong> 护弦闷音/扫入</span>
-    <span><strong>┌─3─┐ / └─3─┘</strong> 三连音</span>
-    <span><strong>— / ═</strong> 八分/十六分符杠</span>
-    <span><strong>let ring</strong> 留音共鸣</span>
+    <span><strong>x</strong> 护音/扫入</span>
+    <span><strong>┌─3─┐</strong> 三连音</span>
+    <span><strong>let ring</strong> 留音</span>
   </div>
   <div id="scoreContainer"></div>
+</div>
+
+<!-- ==================== MOBILE BOTTOM THUMB DOCK ==================== -->
+<div class="mobile-dock">
+  <button id="mBtnPrevSec" title="上一段">⏮</button>
+  <button id="mBtnPlay" class="primary play-big">▶ 播放</button>
+  <button id="mBtnStop" title="停止">⏹</button>
+  <button id="mBtnLoop" title="循环当前段落">🔁</button>
+  <button id="mBtnMixer" title="调音与设置">🎚</button>
+</div>
+
+<!-- ==================== MOBILE SLIDE-UP MIXER / SETTINGS DRAWER ==================== -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<div class="drawer-sheet" id="mobileDrawer">
+  <div class="drawer-handle"></div>
+  <div class="drawer-title">
+    <span>调音台与练琴设置</span>
+    <button id="mBtnCloseDrawer" style="padding:4px 10px;">完成</button>
+  </div>
+
+  <div class="drawer-row">
+    <div class="drawer-row-head">
+      <span>播放速度</span>
+      <span style="color:#60a5fa;"><strong id="mBpmLabel">116</strong> BPM (<span id="mSpeedPct">100%</span>)</span>
+    </div>
+    <input id="mSpeedSlider" type="range" min="50" max="125" value="100" style="accent-color:#3b82f6;">
+  </div>
+
+  <div class="drawer-row">
+    <div class="drawer-row-head">
+      <button id="mBtnMuteR" style="padding:4px 10px;">🔊 吉他 1（节奏）</button>
+      <span id="mVolRPct" style="color:#60a5fa;">100%</span>
+    </div>
+    <input id="mVolRSlider" type="range" min="0" max="150" value="100" style="accent-color:#3b82f6;">
+  </div>
+
+  <div class="drawer-row">
+    <div class="drawer-row-head">
+      <button id="mBtnMuteL" style="padding:4px 10px;">🔊 吉他 2（主音）</button>
+      <span id="mVolLPct" style="color:#f87171;">100%</span>
+    </div>
+    <input id="mVolLSlider" type="range" min="0" max="150" value="100" style="accent-color:#ef4444;">
+  </div>
+
+  <div class="drawer-row">
+    <div class="drawer-row-head">
+      <span>每行显示小节数（手机竖屏推荐 1 小节）</span>
+    </div>
+    <div class="drawer-grid" id="mBarsGrid">
+      <button data-bars="1">1 小节</button>
+      <button data-bars="2">2 小节</button>
+      <button data-bars="3">3 小节</button>
+      <button data-bars="4">4 小节</button>
+    </div>
+  </div>
+
+  <div class="drawer-actions">
+    <button id="mBtnMetro">🥁 节拍器: 关</button>
+    <button id="mBtnInstall" class="primary">📲 添加到桌面</button>
+    <a class="tb-btn" href="hailang_deca_joins.gp5" download>⬇ 下载 .gp5</a>
+    <a class="tb-btn" href="hailang_deca_joins.musicxml" download>⬇ 下载 .musicxml</a>
+  </div>
+
+  <div class="install-tip" id="installTipBox" style="display:none;"></div>
 </div>
 
 <script>
@@ -303,8 +532,6 @@ const MIDI_TO_DIA = [
   [3, 1], [4, 0], [4, 1], [5, 0], [5, 1], [6, 0]
 ];
 
-// Written pitch on treble clef (sounds 1 octave lower than written)
-// D major key signature has F# (dia=3) and C# (dia=0)
 function midiToTreblePos(soundingMidi) {
   const written = soundingMidi + 12;
   const pc = written % 12;
@@ -329,31 +556,26 @@ function ticksToType(ticks) {
 }
 
 // =========================================================================
-// Crisp Vector Rests & Flags (Zero Font Ambiguity)
+// Crisp Vector Rests & Flags
 // =========================================================================
 function drawVectorRest(svg, x, yMid, dVal, isDot, scale = 1.0, color = "#334155") {
   const g = el("g", { transform: `translate(${x}, ${yMid}) scale(${scale})` });
   if (dVal === 1) {
-    // Whole rest: hanging rectangle
     g.appendChild(el("rect", { x: -6, y: -4, width: 12, height: 4.5, fill: color }));
   } else if (dVal === 2) {
-    // Half rest: sitting rectangle
     g.appendChild(el("rect", { x: -6, y: -1, width: 12, height: 4.5, fill: color }));
   } else if (dVal === 4) {
-    // Quarter rest (zig-zag)
     g.appendChild(el("path", {
       d: "M -2.2 -10 L 3 -3.5 L -2.5 2 L 2.8 7.5 C -0.5 6.8 -3 8.5 -1.5 11.5 C -4 9.5 -4.5 5.8 -0.8 4.8 L -3.5 1.5 L 1.2 -3.8 L -2.8 -8.8 Z",
       fill: color
     }));
   } else if (dVal === 8) {
-    // Eighth rest
     g.appendChild(el("circle", { cx: -2.2, cy: -4.2, r: 2.1, fill: color }));
     g.appendChild(el("path", {
       d: "M -1.5 -3.8 Q 2.2 -2.8 4 -6.8 L -0.5 9.2",
       fill: "none", stroke: color, "stroke-width": 1.65, "stroke-linecap": "round"
     }));
   } else if (dVal >= 16) {
-    // Sixteenth rest (double flag)
     g.appendChild(el("circle", { cx: -1.8, cy: -6.2, r: 1.9, fill: color }));
     g.appendChild(el("circle", { cx: -3.2, cy: -0.6, r: 1.9, fill: color }));
     g.appendChild(el("path", {
@@ -361,15 +583,10 @@ function drawVectorRest(svg, x, yMid, dVal, isDot, scale = 1.0, color = "#334155
       fill: "none", stroke: color, "stroke-width": 1.55, "stroke-linecap": "round"
     }));
   }
-  if (isDot) {
-    g.appendChild(el("circle", { cx: 7.5, cy: -2, r: 1.6, fill: color }));
-  }
+  if (isDot) g.appendChild(el("circle", { cx: 7.5, cy: -2, r: 1.6, fill: color }));
   svg.appendChild(g);
 }
 
-// Flag for unbeamed (lone) 8th / 16th note
-// dir = -1 (stem UP: flag hangs down-right from top of stem)
-// dir = +1 (stem DOWN: flag curls up-right from bottom of stem)
 function drawFlag(svg, x, yTip, dVal, dir = -1, color = "#0f172a") {
   const count = dVal >= 16 ? 2 : 1;
   for (let i = 0; i < count; i++) {
@@ -388,30 +605,18 @@ function drawFlag(svg, x, yTip, dVal, dir = -1, color = "#0f172a") {
   }
 }
 
-// =========================================================================
-// Non-Linear Smart Beat Layout (Prevents Crowding on Dense 16th-Triplets)
-// =========================================================================
 function computeBarBeatPositions(tracksInBar, bx, barW) {
-  // Collect union of all tick boundaries across visible tracks in this bar
-  // so Rhythm & Lead align vertically on every shared beat!
   const tickSet = new Set([0, 48]);
   for (const m of tracksInBar) {
     let t = 0;
-    for (const b of m.beats) {
-      tickSet.add(t);
-      t += b.ticks;
-      tickSet.add(t);
-    }
+    for (const b of m.beats) { tickSet.add(t); t += b.ticks; tickSet.add(t); }
   }
   const ticks = Array.from(tickSet).sort((a, b) => a - b);
-
-  // Compute weight for each elementary interval [ticks[k], ticks[k+1]]
   const padL = 16, padR = 14;
   const innerW = barW - padL - padR;
   const weights = [];
   for (let k = 0; k < ticks.length - 1; k++) {
     const dt = ticks[k + 1] - ticks[k];
-    // Minimum visual breathing weight + sub-linear duration scaling
     weights.push(Math.max(0.75, Math.pow(dt / 4, 0.58)));
   }
   const totalW = weights.reduce((a, b) => a + b, 0) || 1;
@@ -424,23 +629,15 @@ function computeBarBeatPositions(tracksInBar, bx, barW) {
   return { tickToX, ticks };
 }
 
-// =========================================================================
-// Grouping Engine: Beaming Groups & Triplet Brackets
-// =========================================================================
 function computeBeamGroups(beatGeom) {
-  // Beam consecutive notes with dVal >= 8 within each quarter-note beat [0..12, 12..24, 24..36, 36..48]
-  // (Guitar Pro default for 4/4 triplet-feel rock/indie: crystal clear beat-by-beat beaming!)
   const groups = [];
   for (let q = 0; q < 4; q++) {
     const qStart = q * 12, qEnd = (q + 1) * 12;
     let cur = [];
     for (const g of beatGeom) {
       const inQ = g.tStart >= qStart && g.tEnd <= qEnd;
-      if (inQ && g.b.notes.length > 0 && g.dVal >= 8) {
-        cur.push(g);
-      } else {
-        if (cur.length > 0) { groups.push(cur); cur = []; }
-      }
+      if (inQ && g.b.notes.length > 0 && g.dVal >= 8) { cur.push(g); }
+      else { if (cur.length > 0) { groups.push(cur); cur = []; } }
     }
     if (cur.length > 0) groups.push(cur);
   }
@@ -448,105 +645,108 @@ function computeBeamGroups(beatGeom) {
 }
 
 function computeTripletGroups(beatGeom) {
-  // Identify exact triplet spans within each quarter beat (12 ticks) or half bar (24 ticks)
   const groups = [];
   let i = 0;
   while (i < beatGeom.length) {
     if (!beatGeom[i].isTrip) { i++; continue; }
-    let j = i;
-    let sum = 0;
+    let j = i, sum = 0;
     const startQ = Math.floor(beatGeom[i].tStart / 12);
     while (j < beatGeom.length && beatGeom[j].isTrip) {
       const g = beatGeom[j];
-      // Stop if we completed a full quarter-beat triplet (12 ticks) cleanly
       if (sum > 0 && sum % 12 === 0 && Math.floor(g.tStart / 12) !== startQ) break;
       sum += g.ticks;
       j++;
       if (sum === 12) break;
     }
     const slice = beatGeom.slice(i, j);
-    if (slice.length >= 2) {
-      groups.push(slice);
-    }
+    if (slice.length >= 2) groups.push(slice);
     i = j;
   }
   return groups;
 }
 
-// Draw beaming (primary 8th + secondary 16th + single-16th stub hooks) at yBeam
-// secDir = +1 (secondary beam below primary, for treble stem-UP)
-// secDir = -1 (secondary beam above primary, for treble stem-DOWN & bottom TAB)
 function drawBeamGroup(svg, grp, yBeam, useTrebleX, secDir, color = "#0f172a") {
   const getX = (g) => useTrebleX ? g.stemX : g.x;
   const xStart = getX(grp[0]);
   const xEnd = getX(grp[grp.length - 1]);
-
-  // Primary 8th beam
   svg.appendChild(el("line", {
     x1: xStart - 0.5, y1: yBeam, x2: xEnd + 0.5, y2: yBeam,
     stroke: color, "stroke-width": 2.8, "stroke-linecap": "butt"
   }));
-
-  // Secondary 16th beams (both runs of >=2 AND proper stub hooks for lone 16ths!)
   const ySec = yBeam + secDir * 4.2;
   let k = 0;
   while (k < grp.length) {
     if (grp[k].dVal < 16) { k++; continue; }
     let end = k;
     while (end + 1 < grp.length && grp[end + 1].dVal >= 16) end++;
-    const x1 = getX(grp[k]);
-    const x2 = getX(grp[end]);
+    const x1 = getX(grp[k]), x2 = getX(grp[end]);
     if (end > k) {
-      svg.appendChild(el("line", {
-        x1: x1 - 0.5, y1: ySec, x2: x2 + 0.5, y2: ySec,
-        stroke: color, "stroke-width": 2.2
-      }));
+      svg.appendChild(el("line", { x1: x1 - 0.5, y1: ySec, x2: x2 + 0.5, y2: ySec, stroke: color, "stroke-width": 2.2 }));
     } else {
       const stubLen = 8.5;
       const goRight = (k === 0) || (k < grp.length - 1 && grp[k + 1].ticks < grp[k - 1].ticks);
-      svg.appendChild(el("line", {
-        x1: x1, y1: ySec, x2: goRight ? x1 + stubLen : x1 - stubLen, y2: ySec,
-        stroke: color, "stroke-width": 2.2
-      }));
+      svg.appendChild(el("line", { x1: x1, y1: ySec, x2: goRight ? x1 + stubLen : x1 - stubLen, y2: ySec, stroke: color, "stroke-width": 2.2 }));
     }
     k = end + 1;
   }
 }
 
 // =========================================================================
-// Main Score Renderer
+// Sections Index (for Highlighting & Section Loop)
 // =========================================================================
-let barLayouts = {}; // barNumber -> { svg, x, w, yTop, yBot, tickToX, ticks }
+const SECTIONS = [];
+(function initSections() {
+  const total = SCORE.tracks[0].measures.length;
+  for (let i = 0; i < total; i++) {
+    const mk = SCORE.tracks[0].measures[i].marker || SCORE.tracks[1].measures[i].marker;
+    if (mk) SECTIONS.push({ start: i + 1, end: total, title: mk });
+  }
+  for (let i = 0; i < SECTIONS.length - 1; i++) {
+    SECTIONS[i].end = SECTIONS[i + 1].start - 1;
+  }
+})();
+
+function getSectionForBar(barNum) {
+  for (let i = SECTIONS.length - 1; i >= 0; i--) {
+    if (barNum >= SECTIONS[i].start) return SECTIONS[i];
+  }
+  return SECTIONS[0];
+}
+
+// =========================================================================
+// Main Score Renderer (Adaptive Mobile/Desktop ViewBox!)
+// =========================================================================
+let barLayouts = {};
+let curViewMode = "both";
+let curBarsPerLine = window.innerWidth <= 620 ? 1 : (window.innerWidth <= 960 ? 2 : 3);
 
 function renderScore() {
   const container = document.getElementById("scoreContainer");
   container.innerHTML = "";
   barLayouts = {};
 
-  const viewMode = document.getElementById("viewMode").value;
-  const barsPerLine = parseInt(document.getElementById("barsPerLine").value, 10);
-  const activeTracks = viewMode === "both"
+  const activeTracks = curViewMode === "both"
     ? SCORE.tracks
-    : SCORE.tracks.filter(t => t.id === viewMode);
+    : SCORE.tracks.filter(t => t.id === curViewMode);
 
   const totalBars = SCORE.tracks[0].measures.length;
-  const W = 1220;
-  const leftClefW = 74;
-  const usableW = W - leftClefW - 14;
+  // Adaptive SVG logical width so 1 bar/line on a 390px phone renders HUGE & crystal-clear!
+  const widthMap = { 1: 440, 2: 780, 3: 1140, 4: 1260 };
+  const W = widthMap[curBarsPerLine] || 1140;
+  const leftClefW = 70;
+  const usableW = W - leftClefW - 12;
 
-  // Vertical geometry per track (generous headroom for high-fret solo notes + treble beams + triplets)
-  const HEADER_H = 48;     // chord label + treble triplet bracket + high ledger lines
-  const TREBLE_H = 36;     // 5 lines * 9px = 36px
-  const TAB_GAP = 42;      // space between treble bottom (downward stems!) & TAB top (bend labels)
-  const TAB_LINE = 12.5;   // 6 lines * 12.5px = 62.5px
+  const HEADER_H = 48;
+  const TREBLE_H = 36;
+  const TAB_GAP = 42;
+  const TAB_LINE = 12.5;
   const TAB_H = TAB_LINE * 5;
-  const RHYTHM_H = 42;     // stems + beams + flags + triplet bracket below TAB
+  const RHYTHM_H = 42;
   const TRACK_BLOCK_H = HEADER_H + TREBLE_H + TAB_GAP + TAB_H + RHYTHM_H + 12;
   const TOP_PAD = 28;
   const sysH = TOP_PAD + activeTracks.length * TRACK_BLOCK_H + 6;
 
-  // Pre-compute cross-barline tie lookahead per track
-  const tieForwardMap = {}; // trackId -> Set("barNum:bi:string")
+  const tieForwardMap = {};
   for (const track of SCORE.tracks) {
     const s = new Set();
     const flat = [];
@@ -563,8 +763,8 @@ function renderScore() {
     tieForwardMap[track.id] = s;
   }
 
-  for (let startBar = 0; startBar < totalBars; startBar += barsPerLine) {
-    const endBar = Math.min(startBar + barsPerLine, totalBars);
+  for (let startBar = 0; startBar < totalBars; startBar += curBarsPerLine) {
+    const endBar = Math.min(startBar + curBarsPerLine, totalBars);
     const count = endBar - startBar;
     const barW = usableW / count;
 
@@ -574,7 +774,6 @@ function renderScore() {
 
     const svg = el("svg", { class: "system-svg", viewBox: `0 0 ${W} ${sysH}` });
 
-    // Compute aligned non-linear beat positions per bar in this system
     const sysBarPos = [];
     for (let i = 0; i < count; i++) {
       const barNum = startBar + i + 1;
@@ -590,7 +789,6 @@ function renderScore() {
       hit.addEventListener("click", () => jumpToBar(barNum));
       svg.appendChild(hit);
 
-      // Rehearsal marker
       const mk = SCORE.tracks[0].measures[barNum - 1].marker || SCORE.tracks[1].measures[barNum - 1].marker;
       if (mk) {
         const tw = mk.length * 7.8 + 16;
@@ -598,7 +796,6 @@ function renderScore() {
         svg.appendChild(el("text", { x: bx + 8, y: 15, fill: "#ffffff", "font-size": 11, "font-weight": "700" }, mk));
       }
 
-      // Measure number
       svg.appendChild(el("text", {
         x: bx + 3, y: TOP_PAD + 11, fill: "#dc2626", "font-size": 10.5, "font-weight": "700"
       }, String(barNum)));
@@ -609,7 +806,6 @@ function renderScore() {
       };
     }
 
-    // Left grand brace
     if (activeTracks.length === 2) {
       svg.appendChild(el("line", {
         x1: 5, y1: TOP_PAD + HEADER_H,
@@ -618,41 +814,35 @@ function renderScore() {
       }));
     }
 
-    // Render each active track
     activeTracks.forEach((track, tIdx) => {
       const yBase = TOP_PAD + tIdx * TRACK_BLOCK_H;
       const yTrebleTop = yBase + HEADER_H;
       const yTrebleBot = yTrebleTop + TREBLE_H;
       const yTabTop = yTrebleBot + TAB_GAP;
       const yTabBot = yTabTop + TAB_H;
-      const yTabBeam = yTabBot + 21;     // primary beam line below TAB
-      const yTabTrip = yTabBot + 31;     // triplet bracket below TAB beams
+      const yTabBeam = yTabBot + 21;
+      const yTabTrip = yTabBot + 31;
 
-      // Track label
       svg.appendChild(el("text", {
         x: 11, y: yTrebleTop - 16, fill: track.color, "font-size": 10.5, "font-weight": "700"
       }, track.id === "rhythm" ? "Gtr 1 · Rhythm" : "Gtr 2 · Lead"));
 
-      // 5 treble lines
       for (let l = 0; l < 5; l++) {
         const y = yTrebleTop + l * 9;
-        svg.appendChild(el("line", { x1: 10, y1: y, x2: W - 14, y2: y, stroke: "#94a3b8", "stroke-width": 1 }));
+        svg.appendChild(el("line", { x1: 10, y1: y, x2: W - 12, y2: y, stroke: "#94a3b8", "stroke-width": 1 }));
       }
-      // 6 TAB lines
       for (let s = 0; s < 6; s++) {
         const y = yTabTop + s * TAB_LINE;
-        svg.appendChild(el("line", { x1: 10, y1: y, x2: W - 14, y2: y, stroke: "#94a3b8", "stroke-width": 1 }));
+        svg.appendChild(el("line", { x1: 10, y1: y, x2: W - 12, y2: y, stroke: "#94a3b8", "stroke-width": 1 }));
       }
-      // Left connector
       svg.appendChild(el("line", { x1: 10, y1: yTrebleTop, x2: 10, y2: yTabBot, stroke: "#0f172a", "stroke-width": 1.6 }));
 
-      // Treble clef + D major key sig (F#, C#) + 4/4 on system 1
       svg.appendChild(el("text", { x: 13, y: yTrebleBot - 3, "font-size": 42, fill: "#0f172a", "font-family": "serif" }, "𝄞"));
-      svg.appendChild(el("text", { x: 40, y: yTrebleTop + 4, "font-size": 13, fill: "#0f172a" }, "♯"));
-      svg.appendChild(el("text", { x: 48, y: yTrebleTop + 17, "font-size": 13, fill: "#0f172a" }, "♯"));
+      svg.appendChild(el("text", { x: 39, y: yTrebleTop + 4, "font-size": 13, fill: "#0f172a" }, "♯"));
+      svg.appendChild(el("text", { x: 47, y: yTrebleTop + 17, "font-size": 13, fill: "#0f172a" }, "♯"));
       if (startBar === 0) {
-        svg.appendChild(el("text", { x: 58, y: yTrebleTop + 15, "font-size": 15, "font-weight": "800", fill: "#0f172a" }, "4"));
-        svg.appendChild(el("text", { x: 58, y: yTrebleTop + 31, "font-size": 15, "font-weight": "800", fill: "#0f172a" }, "4"));
+        svg.appendChild(el("text", { x: 56, y: yTrebleTop + 15, "font-size": 15, "font-weight": "800", fill: "#0f172a" }, "4"));
+        svg.appendChild(el("text", { x: 56, y: yTrebleTop + 31, "font-size": 15, "font-weight": "800", fill: "#0f172a" }, "4"));
       }
       ["T", "A", "B"].forEach((ch, ci) => {
         svg.appendChild(el("text", {
@@ -662,31 +852,25 @@ function renderScore() {
 
       const fwdSet = tieForwardMap[track.id];
 
-      // Draw each measure
       for (let i = 0; i < count; i++) {
         const barNum = startBar + i + 1;
         const m = track.measures[barNum - 1];
         const bx = leftClefW + i * barW;
         const { tickToX } = sysBarPos[i];
 
-        // Barlines
         svg.appendChild(el("line", { x1: bx, y1: yTrebleTop, x2: bx, y2: yTabBot, stroke: "#334155", "stroke-width": 1.1 }));
         if (i === count - 1) {
           const isFinal = barNum === totalBars;
           svg.appendChild(el("line", { x1: bx + barW, y1: yTrebleTop, x2: bx + barW, y2: yTabBot, stroke: "#0f172a", "stroke-width": isFinal ? 3.2 : 1.2 }));
-          if (isFinal) {
-            svg.appendChild(el("line", { x1: bx + barW - 5, y1: yTrebleTop, x2: bx + barW - 5, y2: yTabBot, stroke: "#0f172a", "stroke-width": 1.1 }));
-          }
+          if (isFinal) svg.appendChild(el("line", { x1: bx + barW - 5, y1: yTrebleTop, x2: bx + barW - 5, y2: yTabBot, stroke: "#0f172a", "stroke-width": 1.1 }));
         }
 
-        // Whole-measure rest
         if (m.beats.length === 1 && m.beats[0].notes.length === 0) {
           drawVectorRest(svg, bx + barW / 2, yTrebleTop + 13, 1, false, 1.0, "#334155");
           drawVectorRest(svg, bx + barW / 2, yTabTop + TAB_LINE * 2.5, 1, false, 1.0, "#64748b");
           continue;
         }
 
-        // Build beat geometry
         const yTrebleMid = yTrebleTop + 18;
         let tOff = 0;
         const beatGeom = [];
@@ -694,8 +878,7 @@ function renderScore() {
           const b = m.beats[bi];
           const x = tickToX[tOff];
           const [dVal, isDot, isTrip] = ticksToType(b.ticks);
-          let minTrY = 999, maxTrY = -999;
-          let sumTrY = 0, cntLive = 0;
+          let minTrY = 999, maxTrY = -999, sumTrY = 0, cntLive = 0;
           const noteTrYs = {};
           for (const n of b.notes) {
             const sounding = SCORE.tuningMidi[n.string - 1] + n.fret;
@@ -707,7 +890,6 @@ function renderScore() {
             if (!n.dead) { sumTrY += yTr; cntLive++; }
           }
           const avgTrY = cntLive > 0 ? (sumTrY / cntLive) : yTrebleMid;
-          // Standard engraving rule: stem DOWN when note is on/above middle line (especially high solo notes!)
           const stemDown = cntLive > 0 && avgTrY <= yTrebleMid - 2;
           beatGeom.push({
             bi, b, x, stemDown, stemX: stemDown ? (x - 3.6) : (x + 3.6),
@@ -717,47 +899,34 @@ function renderScore() {
           tOff += b.ticks;
         }
 
-        // 1) Compute beam groups & unify stem direction per beam group
         const beamGroups = computeBeamGroups(beatGeom);
         const beamedSet = new Set();
         const trebleBeamYByBeat = new Map();
         for (const grp of beamGroups) {
           if (grp.length >= 2) {
-            // Unify stem direction for the beam group based on mean pitch height
             const grpAvgY = grp.reduce((s, g) => s + g.avgTrY, 0) / grp.length;
             const grpDown = grpAvgY <= yTrebleMid - 3;
             for (const g of grp) {
               g.stemDown = grpDown;
               g.stemX = grpDown ? (g.x - 3.6) : (g.x + 3.6);
             }
-            let yTrBeam;
-            if (grpDown) {
-              const lowestY = Math.max(...grp.map(g => g.maxTrY));
-              yTrBeam = Math.max(yTrebleBot + 6, lowestY + 18);
-            } else {
-              const highestY = Math.min(...grp.map(g => g.minTrY));
-              yTrBeam = Math.min(yTrebleTop - 6, highestY - 18);
-            }
+            const yTrBeam = grpDown
+              ? Math.max(yTrebleBot + 6, Math.max(...grp.map(g => g.maxTrY)) + 18)
+              : Math.min(yTrebleTop - 6, Math.min(...grp.map(g => g.minTrY)) - 18);
             for (const g of grp) {
               beamedSet.add(g.bi);
               trebleBeamYByBeat.set(g.bi, yTrBeam);
             }
-            // Draw Treble Beam Group (secDir: +1 for stem-up, -1 for stem-down)
             drawBeamGroup(svg, grp, yTrBeam, true, grpDown ? -1 : 1, "#0f172a");
-            // Draw TAB Beam Group (always stem-down, secDir=-1)
             drawBeamGroup(svg, grp, yTabBeam, false, -1, "#0f172a");
           }
         }
 
-        // 2) Draw Triplet Brackets on BOTH Treble Staff (above) & TAB Rhythm Strip (below)
         const tripGroups = computeTripletGroups(beatGeom);
         for (const grp of tripGroups) {
           const first = grp[0], last = grp[grp.length - 1];
-          const x1 = first.x - 5;
-          const x2 = last.x + 6;
-          const xm = (x1 + x2) / 2;
+          const x1 = first.x - 5, x2 = last.x + 6, xm = (x1 + x2) / 2;
 
-          // Bottom TAB triplet bracket └─ 3 ─┘
           svg.appendChild(el("path", {
             d: `M ${x1} ${yTabTrip - 4.5} L ${x1} ${yTabTrip} L ${x2} ${yTabTrip} L ${x2} ${yTabTrip - 4.5}`,
             fill: "none", stroke: "#334155", "stroke-width": 1.15
@@ -768,19 +937,14 @@ function renderScore() {
             "font-size": 10, "font-weight": "800", "font-style": "italic", fill: "#0f172a"
           }, "3"));
 
-          // Top Treble triplet bracket ┌─ 3 ─┐ (dodges high noteheads & upward stems cleanly)
           const notesInGrp = grp.filter(g => g.b.notes.length > 0);
           let topRef = yTrebleTop - 12;
           if (notesInGrp.length > 0) {
-            const topEdge = Math.min(...notesInGrp.map(g => {
-              if (!g.stemDown) {
-                return trebleBeamYByBeat.has(g.bi) ? trebleBeamYByBeat.get(g.bi) : (g.minTrY - 20);
-              }
-              return g.minTrY - 6;
-            }));
+            const topEdge = Math.min(...notesInGrp.map(g =>
+              !g.stemDown ? (trebleBeamYByBeat.has(g.bi) ? trebleBeamYByBeat.get(g.bi) : (g.minTrY - 20)) : (g.minTrY - 6)
+            ));
             topRef = Math.min(yTrebleTop - 10, topEdge - 6);
           }
-          // Clamp so it never climbs above the track header
           topRef = Math.max(yBase + 16, topRef);
           svg.appendChild(el("path", {
             d: `M ${x1} ${topRef + 4} L ${x1} ${topRef} L ${x2} ${topRef} L ${x2} ${topRef + 4}`,
@@ -793,59 +957,34 @@ function renderScore() {
           }, "3"));
         }
 
-        // 3) Draw each beat's notes, stems, flags, rests, dots, ties & techniques
         for (let gi = 0; gi < beatGeom.length; gi++) {
           const g = beatGeom[gi];
           const { b, x, stemX, dVal, isDot } = g;
           const isBeamed = beamedSet.has(g.bi);
 
-          // Chord symbol above everything
           if (b.chord) {
-            svg.appendChild(el("text", {
-              x: x - 3, y: yBase + 13, fill: "#1d4ed8", "font-size": 11.5, "font-weight": "700"
-            }, b.chord));
+            svg.appendChild(el("text", { x: x - 3, y: yBase + 13, fill: "#1d4ed8", "font-size": 11.5, "font-weight": "700" }, b.chord));
           }
           if (b.text) {
-            svg.appendChild(el("text", {
-              x: x - 2, y: yTabTop - 11, fill: "#64748b", "font-size": 9.5, "font-style": "italic"
-            }, b.text));
+            svg.appendChild(el("text", { x: x - 2, y: yTabTop - 11, fill: "#64748b", "font-size": 9.5, "font-style": "italic" }, b.text));
           }
 
-          // Rest beat
           if (b.notes.length === 0) {
             drawVectorRest(svg, x, yTrebleTop + 18, dVal, isDot, 0.92, "#334155");
-            // Also draw clean rest on bottom TAB rhythm strip so rhythm reading is uninterrupted!
             drawVectorRest(svg, x, yTabBot + 14, dVal, isDot, 0.78, "#475569");
             continue;
           }
 
-          // ---- Bottom TAB Rhythm Stem & Flag & Dot ----
           if (dVal >= 2) {
-            // Half note gets a clearly shorter stem (Guitar Pro convention)
             const yStemStart = dVal === 2 ? yTabBot + 11 : yTabBot + 4;
-            svg.appendChild(el("line", {
-              x1: x, y1: yStemStart, x2: x, y2: yTabBeam,
-              stroke: "#0f172a", "stroke-width": 1.25
-            }));
-            if (dVal === 2) {
-              // Subtle top horizontal serif/tick to emphasize half-note stem
-              svg.appendChild(el("circle", { cx: x, cy: yStemStart, r: 1.4, fill: "#ffffff", stroke: "#0f172a", "stroke-width": 1 }));
-            }
-            if (!isBeamed && dVal >= 8) {
-              drawFlag(svg, x, yTabBeam, dVal, +1, "#0f172a");
-            }
-            if (isDot) {
-              svg.appendChild(el("circle", { cx: x + 4.8, cy: yTabBeam - 3, r: 1.6, fill: "#0f172a" }));
-            }
+            svg.appendChild(el("line", { x1: x, y1: yStemStart, x2: x, y2: yTabBeam, stroke: "#0f172a", "stroke-width": 1.25 }));
+            if (dVal === 2) svg.appendChild(el("circle", { cx: x, cy: yStemStart, r: 1.4, fill: "#ffffff", stroke: "#0f172a", "stroke-width": 1 }));
+            if (!isBeamed && dVal >= 8) drawFlag(svg, x, yTabBeam, dVal, +1, "#0f172a");
+            if (isDot) svg.appendChild(el("circle", { cx: x + 4.8, cy: yTabBeam - 3, r: 1.6, fill: "#0f172a" }));
           } else {
-            // Whole note: small crisp open marker below TAB so you instantly see it's a whole note
-            svg.appendChild(el("ellipse", {
-              cx: x, cy: yTabBot + 14, rx: 4.2, ry: 2.8,
-              fill: "#ffffff", stroke: "#475569", "stroke-width": 1.3
-            }));
+            svg.appendChild(el("ellipse", { cx: x, cy: yTabBot + 14, rx: 4.2, ry: 2.8, fill: "#ffffff", stroke: "#475569", "stroke-width": 1.3 }));
           }
 
-          // ---- Brush / Rake Stroke Arrow on TAB ----
           if (b.stroke && b.notes.length >= 2) {
             const sMin = Math.min(...b.notes.map(n => n.string));
             const sMax = Math.max(...b.notes.map(n => n.string));
@@ -853,60 +992,37 @@ function renderScore() {
             const y2 = yTabTop + (sMax - 1) * TAB_LINE + 4;
             const ax = x - 9;
             svg.appendChild(el("line", { x1: ax, y1, x2: ax, y2, stroke: "#475569", "stroke-width": 1.1 }));
-            if (b.stroke === "up") {
-              svg.appendChild(el("polygon", { points: `${ax},${y1 - 2.5} ${ax - 3},${y1 + 3.8} ${ax + 3},${y1 + 3.8}`, fill: "#475569" }));
-            } else {
-              svg.appendChild(el("polygon", { points: `${ax},${y2 + 2.5} ${ax - 3},${y2 - 3.8} ${ax + 3},${y2 - 3.8}`, fill: "#475569" }));
-            }
+            if (b.stroke === "up") svg.appendChild(el("polygon", { points: `${ax},${y1 - 2.5} ${ax - 3},${y1 + 3.8} ${ax + 3},${y1 + 3.8}`, fill: "#475569" }));
+            else svg.appendChild(el("polygon", { points: `${ax},${y2 + 2.5} ${ax - 3},${y2 - 3.8} ${ax + 3},${y2 - 3.8}`, fill: "#475569" }));
           }
 
-          // ---- Treble Stem & Flag (respects automatic stemUp / stemDown!) ----
           if (dVal >= 2 && g.minTrY < 900) {
             if (g.stemDown) {
-              const yStemBot = isBeamed
-                ? trebleBeamYByBeat.get(g.bi)
-                : Math.max(yTrebleBot + 4, g.maxTrY + 20);
-              svg.appendChild(el("line", {
-                x1: stemX, y1: g.minTrY, x2: stemX, y2: yStemBot,
-                stroke: "#0f172a", "stroke-width": 1.15
-              }));
-              if (!isBeamed && dVal >= 8) {
-                drawFlag(svg, stemX, yStemBot, dVal, +1, "#0f172a");
-              }
+              const yStemBot = isBeamed ? trebleBeamYByBeat.get(g.bi) : Math.max(yTrebleBot + 4, g.maxTrY + 20);
+              svg.appendChild(el("line", { x1: stemX, y1: g.minTrY, x2: stemX, y2: yStemBot, stroke: "#0f172a", "stroke-width": 1.15 }));
+              if (!isBeamed && dVal >= 8) drawFlag(svg, stemX, yStemBot, dVal, +1, "#0f172a");
             } else {
-              const yStemTop = isBeamed
-                ? trebleBeamYByBeat.get(g.bi)
-                : Math.min(yTrebleTop - 4, g.minTrY - 20);
-              svg.appendChild(el("line", {
-                x1: stemX, y1: g.maxTrY, x2: stemX, y2: yStemTop,
-                stroke: "#0f172a", "stroke-width": 1.15
-              }));
-              if (!isBeamed && dVal >= 8) {
-                drawFlag(svg, stemX, yStemTop, dVal, -1, "#0f172a");
-              }
+              const yStemTop = isBeamed ? trebleBeamYByBeat.get(g.bi) : Math.min(yTrebleTop - 4, g.minTrY - 20);
+              svg.appendChild(el("line", { x1: stemX, y1: g.maxTrY, x2: stemX, y2: yStemTop, stroke: "#0f172a", "stroke-width": 1.15 }));
+              if (!isBeamed && dVal >= 8) drawFlag(svg, stemX, yStemTop, dVal, -1, "#0f172a");
             }
           }
 
-          // ---- Notes on Treble & TAB ----
           for (const n of b.notes) {
             const yTab = yTabTop + (n.string - 1) * TAB_LINE;
             const sounding = SCORE.tuningMidi[n.string - 1] + n.fret;
             const { stepsFromE4, acc } = midiToTreblePos(sounding);
             const yTr = yTrebleBot - stepsFromE4 * 4.5;
 
-            // Ledger lines on treble
             if (yTr < yTrebleTop - 4) {
-              for (let ly = yTrebleTop - 9; ly >= yTr - 1; ly -= 9) {
+              for (let ly = yTrebleTop - 9; ly >= yTr - 1; ly -= 9)
                 svg.appendChild(el("line", { x1: x - 6.5, y1: ly, x2: x + 6.5, y2: ly, stroke: "#64748b", "stroke-width": 0.95 }));
-              }
             }
             if (yTr > yTrebleBot + 4) {
-              for (let ly = yTrebleBot + 9; ly <= yTr + 1; ly += 9) {
+              for (let ly = yTrebleBot + 9; ly <= yTr + 1; ly += 9)
                 svg.appendChild(el("line", { x1: x - 6.5, y1: ly, x2: x + 6.5, y2: ly, stroke: "#64748b", "stroke-width": 0.95 }));
-              }
             }
 
-            // Treble notehead + dot + accidental
             if (n.dead) {
               svg.appendChild(el("text", { x: x, y: yTr + 3.5, "text-anchor": "middle", "font-size": 10.5, fill: "#64748b" }, "×"));
             } else {
@@ -918,21 +1034,15 @@ function renderScore() {
                 stroke: "#0f172a", "stroke-width": hollow ? 1.45 : 0.7
               }));
               if (isDot) {
-                // Dodge staff line if notehead sits on a line
                 const dotY = (stepsFromE4 % 2 === 0) ? yTr - 2.2 : yTr;
                 svg.appendChild(el("circle", { cx: x + 6.8, cy: dotY, r: 1.45, fill: "#0f172a" }));
               }
-              if (acc && !n.tie) {
-                svg.appendChild(el("text", { x: x - 9.5, y: yTr + 3.5, "font-size": 10.5, fill: "#0f172a" }, acc));
-              }
+              if (acc && !n.tie) svg.appendChild(el("text", { x: x - 9.5, y: yTr + 3.5, "font-size": 10.5, fill: "#0f172a" }, acc));
             }
 
-            // TAB fret digit with crisp white knockout pill
             const txt = n.dead ? "x" : (n.tie ? `(${n.fret})` : String(n.fret));
             const pillW = txt.length * 6.4 + 3.5;
-            svg.appendChild(el("rect", {
-              x: x - pillW / 2, y: yTab - 5.8, width: pillW, height: 11.4, fill: "#ffffff", rx: 2
-            }));
+            svg.appendChild(el("rect", { x: x - pillW / 2, y: yTab - 5.8, width: pillW, height: 11.4, fill: "#ffffff", rx: 2 }));
             svg.appendChild(el("text", {
               x: x, y: yTab + 3.9, "text-anchor": "middle",
               "font-size": n.tie ? 9.5 : 11,
@@ -940,85 +1050,41 @@ function renderScore() {
               fill: n.tie ? "#64748b" : (n.dead ? "#64748b" : "#0f172a")
             }, txt));
 
-            // Incoming tie curve (from previous beat or from left barline) on BOTH Treble & TAB
             if (n.tie) {
               const prevX = gi > 0 ? beatGeom[gi - 1].x : bx + 2;
               const mx = (prevX + x) / 2;
-              // TAB tie arc
-              svg.appendChild(el("path", {
-                d: `M ${prevX + 4.5} ${yTab + 5} Q ${mx} ${yTab + 10.5} ${x - 4.5} ${yTab + 5}`,
-                fill: "none", stroke: "#334155", "stroke-width": 1.1
-              }));
-              // Treble tie arc
-              svg.appendChild(el("path", {
-                d: `M ${prevX + 4} ${yTr + 3.5} Q ${mx} ${yTr + 9.5} ${x - 4} ${yTr + 3.5}`,
-                fill: "none", stroke: "#0f172a", "stroke-width": 1.1
-              }));
+              svg.appendChild(el("path", { d: `M ${prevX + 4.5} ${yTab + 5} Q ${mx} ${yTab + 10.5} ${x - 4.5} ${yTab + 5}`, fill: "none", stroke: "#334155", "stroke-width": 1.1 }));
+              svg.appendChild(el("path", { d: `M ${prevX + 4} ${yTr + 3.5} Q ${mx} ${yTr + 9.5} ${x - 4} ${yTr + 3.5}`, fill: "none", stroke: "#0f172a", "stroke-width": 1.1 }));
             }
 
-            // Outgoing cross-barline tie stub if last beat in measure ties into next bar
             if (gi === beatGeom.length - 1 && fwdSet.has(`${barNum}:${g.bi}:${n.string}`)) {
-              const xEdge = bx + barW - 2;
-              const mx = (x + xEdge) / 2;
-              svg.appendChild(el("path", {
-                d: `M ${x + 4.5} ${yTab + 5} Q ${mx} ${yTab + 10} ${xEdge} ${yTab + 5}`,
-                fill: "none", stroke: "#334155", "stroke-width": 1.1
-              }));
-              svg.appendChild(el("path", {
-                d: `M ${x + 4} ${yTr + 3.5} Q ${mx} ${yTr + 9} ${xEdge} ${yTr + 3.5}`,
-                fill: "none", stroke: "#0f172a", "stroke-width": 1.1
-              }));
+              const xEdge = bx + barW - 2, mx = (x + xEdge) / 2;
+              svg.appendChild(el("path", { d: `M ${x + 4.5} ${yTab + 5} Q ${mx} ${yTab + 10} ${xEdge} ${yTab + 5}`, fill: "none", stroke: "#334155", "stroke-width": 1.1 }));
+              svg.appendChild(el("path", { d: `M ${x + 4} ${yTr + 3.5} Q ${mx} ${yTr + 9} ${xEdge} ${yTr + 3.5}`, fill: "none", stroke: "#0f172a", "stroke-width": 1.1 }));
             }
 
-            // Hammer-on arc to next beat (on TAB & slur on Treble)
             if (n.hammer && gi + 1 < beatGeom.length) {
-              const nx = beatGeom[gi + 1].x;
-              const mx = (x + nx) / 2;
-              svg.appendChild(el("path", {
-                d: `M ${x + 3} ${yTab - 6} Q ${mx} ${yTab - 14.5} ${nx - 3} ${yTab - 6}`,
-                fill: "none", stroke: track.color, "stroke-width": 1.2
-              }));
-              svg.appendChild(el("text", {
-                x: mx, y: yTab - 13, "text-anchor": "middle", "font-size": 8.5, "font-weight": "700", fill: track.color
-              }, "H"));
+              const nx = beatGeom[gi + 1].x, mx = (x + nx) / 2;
+              svg.appendChild(el("path", { d: `M ${x + 3} ${yTab - 6} Q ${mx} ${yTab - 14.5} ${nx - 3} ${yTab - 6}`, fill: "none", stroke: track.color, "stroke-width": 1.2 }));
+              svg.appendChild(el("text", { x: mx, y: yTab - 13, "text-anchor": "middle", "font-size": 8.5, "font-weight": "700", fill: track.color }, "H"));
             }
 
-            // Slide line
             if (n.slide === "legato" || n.slide === "shift") {
               const nx = gi + 1 < beatGeom.length ? beatGeom[gi + 1].x : bx + barW - 4;
-              svg.appendChild(el("line", {
-                x1: x + 6, y1: yTab + 3, x2: nx - 6, y2: yTab - 3,
-                stroke: track.color, "stroke-width": 1.35
-              }));
+              svg.appendChild(el("line", { x1: x + 6, y1: yTab + 3, x2: nx - 6, y2: yTab - 3, stroke: track.color, "stroke-width": 1.35 }));
             } else if (n.slide === "in_below") {
               svg.appendChild(el("line", { x1: x - 11, y1: yTab + 4, x2: x - 5, y2: yTab - 2, stroke: track.color, "stroke-width": 1.35 }));
             } else if (n.slide === "out_down") {
               svg.appendChild(el("line", { x1: x + 6, y1: yTab - 2, x2: x + 13, y2: yTab + 4, stroke: track.color, "stroke-width": 1.35 }));
             }
 
-            // Bend curve & label
             if (n.bend) {
-              const isFull = n.bend.includes("full");
-              const isRel = n.bend.includes("rel");
-              const bx0 = x + 6;
-              const byTop = yTabTop - 14;
-              svg.appendChild(el("path", {
-                d: `M ${bx0} ${yTab - 2} Q ${bx0 + 8} ${yTab - 2} ${bx0 + 8} ${byTop}`,
-                fill: "none", stroke: "#dc2626", "stroke-width": 1.3
-              }));
-              svg.appendChild(el("polygon", {
-                points: `${bx0 + 8},${byTop - 3} ${bx0 + 5},${byTop + 3} ${bx0 + 11},${byTop + 3}`,
-                fill: "#dc2626"
-              }));
-              svg.appendChild(el("text", {
-                x: bx0 + 8, y: byTop - 5, "text-anchor": "middle", "font-size": 9, "font-weight": "700", fill: "#dc2626"
-              }, isFull ? "full" : "1/2"));
-              if (isRel) {
-                svg.appendChild(el("path", {
-                  d: `M ${bx0 + 11} ${byTop} Q ${bx0 + 18} ${byTop} ${bx0 + 18} ${yTab - 3}`,
-                  fill: "none", stroke: "#dc2626", "stroke-width": 1.15, "stroke-dasharray": "2,2"
-                }));
-              }
+              const isFull = n.bend.includes("full"), isRel = n.bend.includes("rel");
+              const bx0 = x + 6, byTop = yTabTop - 14;
+              svg.appendChild(el("path", { d: `M ${bx0} ${yTab - 2} Q ${bx0 + 8} ${yTab - 2} ${bx0 + 8} ${byTop}`, fill: "none", stroke: "#dc2626", "stroke-width": 1.3 }));
+              svg.appendChild(el("polygon", { points: `${bx0 + 8},${byTop - 3} ${bx0 + 5},${byTop + 3} ${bx0 + 11},${byTop + 3}`, fill: "#dc2626" }));
+              svg.appendChild(el("text", { x: bx0 + 8, y: byTop - 5, "text-anchor": "middle", "font-size": 9, "font-weight": "700", fill: "#dc2626" }, isFull ? "full" : "1/2"));
+              if (isRel) svg.appendChild(el("path", { d: `M ${bx0 + 11} ${byTop} Q ${bx0 + 18} ${byTop} ${bx0 + 18} ${yTab - 3}`, fill: "none", stroke: "#dc2626", "stroke-width": 1.15, "stroke-dasharray": "2,2" }));
             }
           }
         }
@@ -1031,41 +1097,64 @@ function renderScore() {
 }
 
 // =========================================================================
-// Section Jump Chips
+// Section Jump Chips (Auto-highlight active section)
 // =========================================================================
+const secButtons = [];
 function buildSectionsBar() {
   const bar = document.getElementById("sectionsBar");
-  const seen = [];
-  for (let i = 0; i < SCORE.tracks[0].measures.length; i++) {
-    const mk = SCORE.tracks[0].measures[i].marker || SCORE.tracks[1].measures[i].marker;
-    if (mk) seen.push({ bar: i + 1, title: mk });
-  }
-  seen.forEach(s => {
+  bar.innerHTML = "";
+  SECTIONS.forEach(s => {
     const btn = document.createElement("button");
     btn.className = "sec-chip";
-    btn.textContent = `${s.title} (m.${s.bar})`;
-    btn.onclick = () => jumpToBar(s.bar, true);
+    btn.dataset.start = s.start;
+    btn.textContent = `${s.title} (${s.start})`;
+    btn.onclick = () => jumpToBar(s.start, true);
     bar.appendChild(btn);
+    secButtons.push({ sec: s, btn });
   });
 }
 
+function highlightActiveSection(barNum) {
+  const active = getSectionForBar(barNum);
+  for (const { sec, btn } of secButtons) {
+    const isNow = sec.start === active.start;
+    if (btn.classList.contains("active") !== isNow) {
+      btn.classList.toggle("active", isNow);
+      if (isNow) btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  }
+}
+
 // =========================================================================
-// Web Audio Electric Guitar Synthesizer & Synchronized Playback Engine
-// (Per-track live volume mixer + instant click-free stop/jump session bus)
+// Web Audio Engine (iOS Unlock + Per-Track Mixer + Wake Lock + Loop)
 // =========================================================================
 let audioCtx = null;
 let rhythmGain = null, leadGain = null, metroGain = null;
 let sessionRhythm = null, sessionLead = null, sessionMetro = null;
 let activeNodes = [];
 let playGeneration = 0;
+let wakeLockSentinel = null;
 
 let isPlaying = false;
+let loopSection = false;
 let currentBar = 1;
 let playTimer = null;
 let muteR = false, muteL = false, metroOn = false;
 let volR = 1.0, volL = 1.0;
 let speedScale = 1.0;
 let activePlayhead = null;
+
+async function requestWakeLock() {
+  try {
+    if ("wakeLock" in navigator && !wakeLockSentinel) {
+      wakeLockSentinel = await navigator.wakeLock.request("screen");
+      wakeLockSentinel.addEventListener("release", () => { wakeLockSentinel = null; });
+    }
+  } catch (_) {}
+}
+function releaseWakeLock() {
+  try { if (wakeLockSentinel) { wakeLockSentinel.release(); wakeLockSentinel = null; } } catch (_) {}
+}
 
 function applyTrackVolumes() {
   if (!audioCtx) return;
@@ -1084,7 +1173,8 @@ function createFreshSessionBuses() {
 
 function ensureAudio() {
   if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
     rhythmGain = audioCtx.createGain(); rhythmGain.connect(audioCtx.destination);
     leadGain = audioCtx.createGain();   leadGain.connect(audioCtx.destination);
     metroGain = audioCtx.createGain();  metroGain.connect(audioCtx.destination);
@@ -1092,6 +1182,12 @@ function ensureAudio() {
     createFreshSessionBuses();
   }
   if (audioCtx.state === "suspended") audioCtx.resume();
+  // iOS Safari unlock: play 1 silent sample inside user gesture
+  try {
+    const b = audioCtx.createBuffer(1, 1, 22050);
+    const s = audioCtx.createBufferSource();
+    s.buffer = b; s.connect(audioCtx.destination); s.start(0);
+  } catch (_) {}
 }
 
 function killActiveAudio() {
@@ -1104,7 +1200,6 @@ function killActiveAudio() {
   const oldNodes = activeNodes;
   activeNodes = [];
 
-  // Smooth 15ms fade-out to stop all currently scheduled/ringing audio immediately with zero click
   for (const bus of oldBuses) {
     try {
       bus.gain.cancelScheduledValues(now);
@@ -1112,19 +1207,14 @@ function killActiveAudio() {
       bus.gain.linearRampToValueAtTime(0, now + 0.015);
     } catch (_) {}
   }
-
-  // Create fresh session buses right away for immediate next playback/jump
   createFreshSessionBuses();
 
-  // Stop & disconnect old scheduled source nodes after the 15ms fade completes
   setTimeout(() => {
     for (const node of oldNodes) {
       try { node.stop(); } catch (_) {}
       try { node.disconnect(); } catch (_) {}
     }
-    for (const bus of oldBuses) {
-      try { bus.disconnect(); } catch (_) {}
-    }
+    for (const bus of oldBuses) { try { bus.disconnect(); } catch (_) {} }
   }, 30);
 }
 
@@ -1150,8 +1240,10 @@ function pluckGuitar(freq, startTime, durSec, panVal, isLead, bendSemi = 0, isDe
     const src = ctx.createBufferSource(); src.buffer = buf;
     const filt = ctx.createBiquadFilter(); filt.type = "bandpass"; filt.frequency.value = 900;
     const gain = ctx.createGain(); gain.gain.setValueAtTime(0.14, startTime);
-    const pan = ctx.createStereoPanner(); pan.pan.value = panVal;
-    src.connect(filt); filt.connect(gain); gain.connect(pan); pan.connect(targetBus);
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    src.connect(filt); filt.connect(gain);
+    if (pan) { pan.pan.value = panVal; gain.connect(pan); pan.connect(targetBus); }
+    else { gain.connect(targetBus); }
     trackNode(src);
     src.start(startTime);
     return;
@@ -1185,10 +1277,15 @@ function pluckGuitar(freq, startTime, durSec, panVal, isLead, bendSemi = 0, isDe
   env.gain.exponentialRampToValueAtTime(peak * 0.35, startTime + Math.min(0.45, durSec * 0.7));
   env.gain.exponentialRampToValueAtTime(0.0001, startTime + durSec + 0.12);
 
-  const pan = ctx.createStereoPanner(); pan.pan.value = panVal;
   osc1.connect(g1); osc2.connect(g2);
   g1.connect(filt); g2.connect(filt);
-  filt.connect(env); env.connect(pan); pan.connect(targetBus);
+  filt.connect(env);
+  if (ctx.createStereoPanner) {
+    const pan = ctx.createStereoPanner(); pan.pan.value = panVal;
+    env.connect(pan); pan.connect(targetBus);
+  } else {
+    env.connect(targetBus);
+  }
   trackNode(osc1); trackNode(osc2);
   osc1.start(startTime); osc2.start(startTime);
   osc1.stop(startTime + durSec + 0.16); osc2.stop(startTime + durSec + 0.16);
@@ -1207,7 +1304,6 @@ function playMetronomeClick(time, accent) {
   osc.start(time); osc.stop(time + 0.04);
 }
 
-// Interpolate playhead smoothly across non-linear beat positions
 function interpolatePlayheadX(lay, tickFrac) {
   const curTick = tickFrac * 48;
   const arr = lay.ticks;
@@ -1232,13 +1328,19 @@ function setPlayhead(barNum, frac = 0) {
   const px = interpolatePlayheadX(lay, frac);
   activePlayhead = el("line", { class: "playhead-line", x1: px, y1: lay.yTop, x2: px, y2: lay.yBot });
   lay.svg.appendChild(activePlayhead);
-  document.getElementById("statusText").textContent = `小节 ${barNum} / ${SCORE.tracks[0].measures.length}`;
+  const total = SCORE.tracks[0].measures.length;
+  document.getElementById("statusText").textContent = `小节 ${barNum} / ${total}`;
+  document.getElementById("mStatusText").textContent = `m.${barNum} / ${total}`;
+  highlightActiveSection(barNum);
 }
 
 function scheduleBar(barNum, gen) {
   if (!isPlaying || gen !== playGeneration) return;
-  if (barNum > SCORE.tracks[0].measures.length) { stopPlayback(); return; }
+  const total = SCORE.tracks[0].measures.length;
+  if (barNum > total) { stopPlayback(); return; }
   currentBar = barNum;
+  const curSec = getSectionForBar(barNum);
+
   const bpm = SCORE.tempo * speedScale;
   const secPerTick = (60 / bpm) / SCORE.divisions;
   const barSec = SCORE.measureTicks * secPerTick;
@@ -1247,15 +1349,13 @@ function scheduleBar(barNum, gen) {
   const hit = document.getElementById(`hit-${barNum}`);
   if (hit) {
     const rect = hit.getBoundingClientRect();
-    if (rect.top < 110 || rect.bottom > window.innerHeight - 60) {
+    if (rect.top < 115 || rect.bottom > window.innerHeight - 95) {
       hit.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }
 
-  // Always schedule metronome clicks onto metroGain (which is muted/unmuted live!)
   for (let q = 0; q < 4; q++) playMetronomeClick(t0 + q * 12 * secPerTick, q === 0);
 
-  // Always schedule both tracks onto their live gain buses so unmuting/adjusting volume works immediately mid-bar!
   SCORE.tracks.forEach(track => {
     const isLead = track.id === "lead";
     const m = track.measures[barNum - 1];
@@ -1286,20 +1386,29 @@ function scheduleBar(barNum, gen) {
   }
   requestAnimationFrame(animFrame);
 
-  playTimer = setTimeout(() => scheduleBar(barNum + 1, gen), barSec * 1000);
+  const nextBar = (loopSection && barNum >= curSec.end) ? curSec.start : (barNum + 1);
+  playTimer = setTimeout(() => scheduleBar(nextBar, gen), barSec * 1000);
+}
+
+function syncPlayButtons() {
+  const label = isPlaying ? "⏸ 暂停" : "▶ 播放";
+  document.getElementById("btnPlay").textContent = label;
+  document.getElementById("mBtnPlay").textContent = label;
 }
 
 function startPlayback() {
   ensureAudio();
   killActiveAudio();
   isPlaying = true;
-  document.getElementById("btnPlay").textContent = "⏸ 暂停";
+  syncPlayButtons();
+  requestWakeLock();
   scheduleBar(currentBar, playGeneration);
 }
 function pausePlayback() {
   isPlaying = false;
   killActiveAudio();
-  document.getElementById("btnPlay").textContent = "▶ 播放";
+  releaseWakeLock();
+  syncPlayButtons();
 }
 function stopPlayback() {
   pausePlayback();
@@ -1319,62 +1428,139 @@ function jumpToBar(barNum, scroll = false) {
   }
 }
 
-document.getElementById("btnPlay").onclick = () => isPlaying ? pausePlayback() : startPlayback();
-document.getElementById("btnStop").onclick = stopPlayback;
-document.getElementById("speedSlider").oninput = (e) => {
-  speedScale = parseInt(e.target.value, 10) / 100;
-  document.getElementById("speedPct").textContent = `${e.target.value}%`;
-  document.getElementById("bpmLabel").textContent = String(Math.round(SCORE.tempo * speedScale));
-  if (isPlaying) {
-    killActiveAudio();
-    scheduleBar(currentBar, playGeneration);
-  }
-};
-document.getElementById("viewMode").onchange = () => { renderScore(); setPlayhead(currentBar, 0); };
-document.getElementById("barsPerLine").onchange = () => { renderScore(); setPlayhead(currentBar, 0); };
+// =========================================================================
+// Synced Controls (Desktop + Mobile)
+// =========================================================================
+function setSpeedPct(val) {
+  speedScale = val / 100;
+  const bpm = String(Math.round(SCORE.tempo * speedScale));
+  document.getElementById("speedSlider").value = val;
+  document.getElementById("mSpeedSlider").value = val;
+  document.getElementById("speedPct").textContent = `${val}%`;
+  document.getElementById("mSpeedPct").textContent = `${val}%`;
+  document.getElementById("bpmLabel").textContent = bpm;
+  document.getElementById("mBpmLabel").textContent = bpm;
+  if (isPlaying) { killActiveAudio(); scheduleBar(currentBar, playGeneration); }
+}
 
-document.getElementById("btnMuteR").onclick = (e) => {
-  muteR = !muteR;
-  e.target.textContent = muteR ? "🔇 吉他1" : "🔊 吉他1";
-  e.target.classList.toggle("muted-btn", muteR);
-  applyTrackVolumes();
-};
-document.getElementById("btnMuteL").onclick = (e) => {
-  muteL = !muteL;
-  e.target.textContent = muteL ? "🔇 吉他2" : "🔊 吉他2";
-  e.target.classList.toggle("muted-btn", muteL);
-  applyTrackVolumes();
-};
-document.getElementById("volRSlider").oninput = (e) => {
-  const val = parseInt(e.target.value, 10);
+function setVolR(val) {
   volR = val / 100;
+  document.getElementById("volRSlider").value = val;
+  document.getElementById("mVolRSlider").value = val;
   document.getElementById("volRPct").textContent = `${val}%`;
-  if (val > 0 && muteR) {
-    muteR = false;
-    const btn = document.getElementById("btnMuteR");
-    btn.textContent = "🔊 吉他1";
-    btn.classList.remove("muted-btn");
-  }
-  applyTrackVolumes();
-};
-document.getElementById("volLSlider").oninput = (e) => {
-  const val = parseInt(e.target.value, 10);
+  document.getElementById("mVolRPct").textContent = `${val}%`;
+  if (val > 0 && muteR) toggleMuteR(false);
+  else applyTrackVolumes();
+}
+
+function setVolL(val) {
   volL = val / 100;
+  document.getElementById("volLSlider").value = val;
+  document.getElementById("mVolLSlider").value = val;
   document.getElementById("volLPct").textContent = `${val}%`;
-  if (val > 0 && muteL) {
-    muteL = false;
-    const btn = document.getElementById("btnMuteL");
-    btn.textContent = "🔊 吉他2";
-    btn.classList.remove("muted-btn");
-  }
+  document.getElementById("mVolLPct").textContent = `${val}%`;
+  if (val > 0 && muteL) toggleMuteL(false);
+  else applyTrackVolumes();
+}
+
+function toggleMuteR(force) {
+  muteR = (typeof force === "boolean") ? force : !muteR;
+  const b1 = document.getElementById("btnMuteR"), b2 = document.getElementById("mBtnMuteR");
+  b1.textContent = muteR ? "🔇 吉1" : "🔊 吉1";
+  b2.textContent = muteR ? "🔇 吉他 1（已静音）" : "🔊 吉他 1（节奏）";
+  b1.classList.toggle("muted-btn", muteR);
+  b2.classList.toggle("muted-btn", muteR);
   applyTrackVolumes();
-};
-document.getElementById("btnMetro").onclick = (e) => {
+}
+
+function toggleMuteL(force) {
+  muteL = (typeof force === "boolean") ? force : !muteL;
+  const b1 = document.getElementById("btnMuteL"), b2 = document.getElementById("mBtnMuteL");
+  b1.textContent = muteL ? "🔇 吉2" : "🔊 吉2";
+  b2.textContent = muteL ? "🔇 吉他 2（已静音）" : "🔊 吉他 2（主音）";
+  b1.classList.toggle("muted-btn", muteL);
+  b2.classList.toggle("muted-btn", muteL);
+  applyTrackVolumes();
+}
+
+function toggleMetro() {
   metroOn = !metroOn;
-  e.target.textContent = metroOn ? "🥁 节拍器: 开" : "🥁 节拍器: 关";
-  e.target.classList.toggle("active", metroOn);
+  const b1 = document.getElementById("btnMetro"), b2 = document.getElementById("mBtnMetro");
+  b1.classList.toggle("active", metroOn);
+  b2.classList.toggle("active", metroOn);
+  b2.textContent = metroOn ? "🥁 节拍器: 开" : "🥁 节拍器: 关";
   applyTrackVolumes();
+}
+
+function toggleLoop() {
+  loopSection = !loopSection;
+  document.getElementById("btnLoop").classList.toggle("active", loopSection);
+  document.getElementById("mBtnLoop").classList.toggle("active", loopSection);
+}
+
+function setViewMode(mode) {
+  curViewMode = mode;
+  document.getElementById("viewMode").value = mode;
+  document.querySelectorAll("#mTrackSeg button").forEach(b => b.classList.toggle("sel", b.dataset.mode === mode));
+  renderScore();
+  setPlayhead(currentBar, 0);
+}
+
+function setBarsPerLine(n) {
+  curBarsPerLine = n;
+  document.getElementById("barsPerLine").value = String(n);
+  document.querySelectorAll("#mBarsGrid button").forEach(b => b.classList.toggle("sel", parseInt(b.dataset.bars, 10) === n));
+  renderScore();
+  setPlayhead(currentBar, 0);
+}
+
+// Drawer open / close
+function openDrawer() {
+  document.getElementById("drawerBackdrop").classList.add("open");
+  document.getElementById("mobileDrawer").classList.add("open");
+}
+function closeDrawer() {
+  document.getElementById("drawerBackdrop").classList.remove("open");
+  document.getElementById("mobileDrawer").classList.remove("open");
+}
+
+// Wire desktop + mobile listeners
+document.getElementById("btnPlay").onclick = () => isPlaying ? pausePlayback() : startPlayback();
+document.getElementById("mBtnPlay").onclick = () => isPlaying ? pausePlayback() : startPlayback();
+document.getElementById("btnStop").onclick = stopPlayback;
+document.getElementById("mBtnStop").onclick = stopPlayback;
+document.getElementById("btnLoop").onclick = toggleLoop;
+document.getElementById("mBtnLoop").onclick = toggleLoop;
+document.getElementById("mBtnPrevSec").onclick = () => {
+  const cur = getSectionForBar(currentBar);
+  if (currentBar > cur.start) { jumpToBar(cur.start, true); return; }
+  const idx = SECTIONS.findIndex(s => s.start === cur.start);
+  jumpToBar(SECTIONS[Math.max(0, idx - 1)].start, true);
 };
+
+document.getElementById("speedSlider").oninput = e => setSpeedPct(parseInt(e.target.value, 10));
+document.getElementById("mSpeedSlider").oninput = e => setSpeedPct(parseInt(e.target.value, 10));
+document.getElementById("volRSlider").oninput = e => setVolR(parseInt(e.target.value, 10));
+document.getElementById("mVolRSlider").oninput = e => setVolR(parseInt(e.target.value, 10));
+document.getElementById("volLSlider").oninput = e => setVolL(parseInt(e.target.value, 10));
+document.getElementById("mVolLSlider").oninput = e => setVolL(parseInt(e.target.value, 10));
+
+document.getElementById("btnMuteR").onclick = () => toggleMuteR();
+document.getElementById("mBtnMuteR").onclick = () => toggleMuteR();
+document.getElementById("btnMuteL").onclick = () => toggleMuteL();
+document.getElementById("mBtnMuteL").onclick = () => toggleMuteL();
+document.getElementById("btnMetro").onclick = toggleMetro;
+document.getElementById("mBtnMetro").onclick = toggleMetro;
+
+document.getElementById("viewMode").onchange = e => setViewMode(e.target.value);
+document.querySelectorAll("#mTrackSeg button").forEach(b => b.onclick = () => setViewMode(b.dataset.mode));
+document.getElementById("barsPerLine").onchange = e => setBarsPerLine(parseInt(e.target.value, 10));
+document.querySelectorAll("#mBarsGrid button").forEach(b => b.onclick = () => setBarsPerLine(parseInt(b.dataset.bars, 10)));
+
+document.getElementById("mBtnOpenDrawer").onclick = openDrawer;
+document.getElementById("mBtnMixer").onclick = openDrawer;
+document.getElementById("mBtnCloseDrawer").onclick = closeDrawer;
+document.getElementById("drawerBackdrop").onclick = closeDrawer;
 
 document.addEventListener("keydown", (e) => {
   if (e.code === "Space" && e.target.tagName !== "INPUT" && e.target.tagName !== "SELECT") {
@@ -1383,9 +1569,47 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// =========================================================================
+// PWA Install Prompt & Offline Service Worker
+// =========================================================================
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+document.getElementById("mBtnInstall").onclick = async () => {
+  const tip = document.getElementById("installTipBox");
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (isStandalone) {
+    tip.style.display = "block";
+    tip.innerHTML = "<strong>✓ 已在桌面应用模式下运行</strong>，离线缓存已自动开启，断网也能直接看谱和试听。";
+    return;
+  }
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    return;
+  }
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  tip.style.display = "block";
+  if (isIOS) {
+    tip.innerHTML = "<strong>iPhone / iPad 添加到桌面（2 步）：</strong><br>1. 点击 Safari 底部工具栏中间的 <strong>分享（⍐）</strong> 按钮<br>2. 向下滑并点击 <strong>「添加到主屏幕」</strong> → 点右上角「添加」即可像原生 App 一样全屏打开！";
+  } else {
+    tip.innerHTML = "<strong>添加到桌面方法：</strong><br>点击浏览器右上角菜单（⋮）→ 选择 <strong>「添加到主屏幕」/「安装应用」</strong> 即可作为独立应用打开并支持离线使用。";
+  }
+};
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+// Init UI
 buildSectionsBar();
-renderScore();
-setPlayhead(1, 0);
+setBarsPerLine(curBarsPerLine);
 if (location.hash) {
   const target = document.querySelector(location.hash);
   if (target) target.scrollIntoView();
